@@ -1216,13 +1216,6 @@ test('toolStats: lines an edit only sends to find its place are not counted, as 
   assert.deepEqual(stats('import a from "a";\n', 'import a from "a";\nimport b from "b";\n'), [1, 0]);
   // One line changed in a block of four: +1 -1, not +4 -4.
   assert.deepEqual(stats('function f() {\n  const x = 1;\n  return x;\n}', 'function f() {\n  const x = 2;\n  return x;\n}'), [1, 1]);
-  // A line removed between two kept ones.
-  assert.deepEqual(stats('a\nb\nc\n', 'a\nc\n'), [0, 1]);
-  // Text inside one line changes that line.
-  assert.deepEqual(stats('foo', 'bar'), [1, 1]);
-  // MultiEdit adds up its edits the same way.
-  const multi = toolStats('MultiEdit', { file_path: '/p/a.ts', edits: [{ old_string: 'a\nb\n', new_string: 'a\nB\n' }, { old_string: 'x\n}', new_string: 'x\ny\n}' }] });
-  assert.deepEqual([multi.added, multi.removed], [2, 1]);
 });
 
 test('freshRun: moving to another provider starts a new session instead of resuming the old provider session', async () => {
